@@ -19,7 +19,7 @@ npm run dev
 
 `NEXT_PUBLIC_DEMO=1 npm run dev` запускает сайт без backend: данные примера из `src/lib/demo-state.json`, изменения хранятся в localStorage, ИИ работает упрощёнными моделями из `src/lib/ai`. На Vercel демо-режим включается сам, если не задан `BACKEND_URL`.
 
-Опубликованная версия: https://fainance-xgrogerx.vercel.app
+Опубликованная версия: https://f-a-inance.vercel.app
 
 ## Стили
 
