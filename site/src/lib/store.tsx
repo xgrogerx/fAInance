@@ -9,6 +9,7 @@ import { useRouter } from "next/navigation";
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import type { Action } from "./actions";
 import { AiProvider } from "./ai-server";
+import { DEMO, loadDemo, saveDemo } from "./demo";
 import { t } from "./i18n";
 import { reduce } from "./reducer";
 import type { AppState } from "./types";
@@ -28,15 +29,20 @@ export function StoreProvider({ children }: { children: ReactNode }) {
   const today = useMemo(() => new Date(), []);
 
   const load = useCallback(async () => {
+    if (DEMO) { setState(loadDemo(today)); return; }
     const res = await fetch("/api/state", { cache: "no-store" });
     if (res.status === 401) { router.replace("/login"); return; }
     if (!res.ok) throw new Error(t("store.loadError"));
     setState(await res.json());
-  }, [router]);
+  }, [router, today]);
 
   useEffect(() => { load().catch(() => setError(t("store.loadError"))); }, [load]);
 
   const dispatch = useCallback((a: Action) => {
+    if (DEMO) {
+      setState((s) => { if (!s) return s; const next = reduce(s, a); saveDemo(next); return next; });
+      return;
+    }
     setState((s) => (s ? reduce(s, a) : s));
     pending.current++; setSaving(true);
     queue.current = queue.current.then(async () => {
@@ -61,7 +67,7 @@ export function StoreProvider({ children }: { children: ReactNode }) {
       <AiProvider state={state} today={today} saving={saving}>
         {children}
       </AiProvider>
-      {error && <div className="toast" role="alert" style={{ background: "#9A3412" }}>{error}</div>}
+      {error && <div className="toast bg-[#9A3412]" role="alert">{error}</div>}
     </StoreContext.Provider>
   );
 }

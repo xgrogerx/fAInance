@@ -8,6 +8,10 @@ export const DICT = {
   // ---------- общее
   "app.title": { ru: "fAInance: финансовый помощник", en: "fAInance: personal finance assistant", kk: "fAInance: қаржылық көмекші" },
   "app.description": { ru: "Учёт расходов, бюджеты, цели и советы ИИ", en: "Expense tracking, budgets, goals and AI tips", kk: "Шығындарды есепке алу, бюджеттер, мақсаттар және ЖИ кеңестері" },
+  "footer.label": { ru: "Подвал сайта", en: "Site footer", kk: "Сайт төменгі бөлігі" },
+  "footer.about": { ru: "Учебный проект курса «Введение в веб-дизайн», 2026", en: "Student project for the course \"Introduction to Web Design\", 2026", kk: "«Веб-дизайнға кіріспе» курсының оқу жобасы, 2026" },
+  "footer.code": { ru: "Исходный код на GitHub", en: "Source code on GitHub", kk: "GitHub-тағы бастапқы код" },
+  "footer.top": { ru: "Наверх", en: "Back to top", kk: "Жоғарыға" },
   "common.close": { ru: "Закрыть", en: "Close", kk: "Жабу" },
   "common.cancel": { ru: "Отмена", en: "Cancel", kk: "Болдырмау" },
   "common.add": { ru: "Добавить", en: "Add", kk: "Қосу" },
@@ -297,6 +301,7 @@ export const DICT = {
   "src.simple": { ru: "Упрощённый расчёт", en: "Simplified estimate", kk: "Жеңілдетілген есеп" },
 
   // ---------- вход
+  "auth.demo": { ru: "Демо-версия без сервера: введите любой email и пароль. Данные примера и ваши изменения хранятся только в этом браузере.", en: "Demo version without a server: enter any email and password. The sample data and your changes are stored only in this browser.", kk: "Серверсіз демо-нұсқа: кез келген email мен құпиясөзді енгізіңіз. Мысал деректері мен өзгерістеріңіз тек осы браузерде сақталады." },
   "auth.about": { ru: "О сервисе", en: "About", kk: "Сервис туралы" },
   "auth.headline": { ru: "Деньги под контролем, советы от ИИ", en: "Money under control, tips from AI", kk: "Ақша бақылауда, кеңес ЖИ-ден" },
   "auth.lead": { ru: "Учёт трат в рублях, тенге и долларах, бюджеты с лимитами, цели и подсказки, где можно сэкономить. ИИ работает внутри сервиса, ваши данные никуда не уходят.", en: "Track spending in rubles, tenge and dollars, set budgets and goals, and get tips on where to save. The AI runs inside the service, so your data never leaves it.", kk: "Рубль, теңге және доллардағы шығындарды есепке алу, лимитті бюджеттер, мақсаттар және қай жерде үнемдеуге болатыны туралы кеңестер. ЖИ сервистің ішінде жұмыс істейді, деректеріңіз ешқайда кетпейді." },

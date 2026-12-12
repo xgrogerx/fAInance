@@ -7,6 +7,7 @@
  * сайт показывает упрощённый расчёт из src/lib/ai и пишет об этом.
  */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from "react";
+import { DEMO } from "./demo";
 import { isoDate } from "./format";
 import type { AppState, CategoryId } from "./types";
 
@@ -41,6 +42,7 @@ export function AiProvider({ state, today, saving, children }: { state: AppState
 
   // Пересчёт после того, как изменение сохранилось в базе
   useEffect(() => {
+    if (DEMO) { setStatus("off"); return; } // в демо нет Python-сервиса: работают модели из src/lib/ai
     if (saving) return;
     const id = ++request.current;
     const timer = setTimeout(async () => {
@@ -62,6 +64,7 @@ export function AiProvider({ state, today, saving, children }: { state: AppState
   }, [status, info]);
 
   const categorize = useCallback(async (texts: string[]) => {
+    if (DEMO) return null;
     try {
       const res = await fetch("/api/ai/categorize", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texts }) });
       if (!res.ok) return null;
@@ -70,6 +73,7 @@ export function AiProvider({ state, today, saving, children }: { state: AppState
   }, []);
 
   const accuracy = useCallback(async (month: string) => {
+    if (DEMO) return null;
     try {
       const res = await fetch(`/api/ai/accuracy?month=${month}`);
       if (!res.ok) return null;
