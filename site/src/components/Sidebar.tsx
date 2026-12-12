@@ -41,7 +41,7 @@ export function Sidebar() {
       {ins.prevSpentTotal > 0 && <div className="side-card">
         <strong>{t("side.reportTitle", { month: monthLower(prev) })}</strong>
         <span>{t("side.reportText")}</span>
-        <Link href="/analytics" className="btn sm" style={{ alignSelf: "flex-start" }}>{t("side.read")}</Link>
+        <Link href="/analytics" className="btn sm self-start">{t("side.read")}</Link>
       </div>}
       <div className="side-foot">
         <span className={`ai-status ${status}`} role="status"><span aria-hidden="true" />{t(status === "on" ? "ai.on" : status === "off" ? "ai.off" : "ai.loading")}</span>

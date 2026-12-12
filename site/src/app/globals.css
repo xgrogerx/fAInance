@@ -1,3 +1,27 @@
+/* Tailwind CSS 4: тема и утилиты. Preflight не подключаем: базовые правила ниже свои */
+@layer theme, base, components, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+/* Цвета проекта как токены Tailwind: bg-surface, text-muted, border-line … (меняются вместе с темой) */
+@theme inline {
+  --color-bg: var(--bg);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-text: var(--text);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-violet: var(--violet);
+  --color-violet-ink: var(--violet-ink);
+  --color-violet-soft: var(--violet-soft);
+  --color-lime: var(--lime);
+  --color-coral: var(--coral);
+  --font-display: var(--font-unbounded), "Unbounded", system-ui, sans-serif;
+}
+
 :root {
   --bg: #F3F1EC;
   --surface: #FFFFFF;
@@ -47,6 +71,7 @@
   --coral-soft: #3B2119; --coral-ink: #FFB39C; --amber-soft: #3A2F12; --amber-ink: #FFD36B; color-scheme: dark;
 }
 
+@layer base {
 * { box-sizing: border-box; }
 html, body { margin: 0; }
 body { background: var(--bg); color: var(--text); font-family: var(--font-body); font-size: 15px; line-height: 1.4; }
@@ -57,6 +82,9 @@ button { cursor: pointer; }
 :focus-visible { outline: 3px solid var(--violet); outline-offset: 2px; }
 h1, h2, h3, p { margin: 0; }
 
+}
+
+@layer components {
 .boot { min-height: 100vh; display: grid; place-items: center; color: var(--muted); }
 
 /* ---------- каркас ---------- */
@@ -248,3 +276,5 @@ thead th { border-top: none; background: var(--tint); vertical-align: top; }
 .auth-prefs { position: absolute; top: 20px; right: 20px; }
 .auth-form form { width: min(400px, 100%); display: flex; flex-direction: column; gap: 14px; }
 @media (max-width: 900px) { .auth { grid-template-columns: 1fr; } .auth-art { padding: 28px 20px; } }
+
+}

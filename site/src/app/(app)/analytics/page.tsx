@@ -93,56 +93,56 @@ export default function Analytics() {
 
       <div className="row">
         <section className="card grow-2" aria-labelledby="fc-h">
-          <div className="between" style={{ alignItems: "flex-start" }}>
-            <div className="stack" style={{ gap: 4 }}>
+          <div className="between items-start">
+            <div className="stack gap-[4px]">
               <h2 id="fc-h" className="h3">{t("an.forecast")}</h2>
               <span className="small muted">{period === "month" ? t("an.byWeeks") : t("an.byMonths")}</span>
             </div>
-            <div style={{ display: "flex", flexWrap: "wrap", gap: 14 }} className="small">
-              <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className="dot" style={{ background: "#6D4AFF" }} />{t("an.fact")}</span>
-              <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span className="dot" style={{ background: "#D9CFFF" }} />{t("an.fc")}</span>
-              <span style={{ display: "flex", alignItems: "center", gap: 6 }}><span style={{ width: 14, borderTop: "2px dashed #FF7A59" }} />{period === "month" ? t("an.weekBudget") : t("an.monthBudget")}</span>
+            <div className="small flex flex-wrap gap-[14px]">
+              <span className="flex items-center gap-[6px]"><span className="dot bg-[#6D4AFF]" />{t("an.fact")}</span>
+              <span className="flex items-center gap-[6px]"><span className="dot bg-[#D9CFFF]" />{t("an.fc")}</span>
+              <span className="flex items-center gap-[6px]"><span className="w-[14px]" style={{ borderTop: "2px dashed #FF7A59" }} />{period === "month" ? t("an.weekBudget") : t("an.monthBudget")}</span>
             </div>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 26, alignItems: "baseline" }}>
-            <div className="stack" style={{ gap: 0 }}><span className="num" style={{ fontSize: 30, color: "var(--violet-ink)" }}>{money(ins.forecastTotal)}</span><span className="small muted">{t("an.expectedBy", { date: dayMonth(new Date(today.getFullYear(), today.getMonth(), dim)) })}</span></div>
-            <div className="stack" style={{ gap: 0 }}><span className="num" style={{ fontSize: 20 }}>{money(ins.spentTotal)}</span><span className="small muted">{t("an.alreadySpent")}</span></div>
+          <div className="flex flex-wrap gap-[26px] items-baseline">
+            <div className="stack gap-0"><span className="num text-[30px] text-violet-ink">{money(ins.forecastTotal)}</span><span className="small muted">{t("an.expectedBy", { date: dayMonth(new Date(today.getFullYear(), today.getMonth(), dim)) })}</span></div>
+            <div className="stack gap-0"><span className="num text-[20px]">{money(ins.spentTotal)}</span><span className="small muted">{t("an.alreadySpent")}</span></div>
           </div>
           <div role="img" aria-label={bars.map((b) => `${b.name}: ${money(b.a + b.f)}`).join(", ")} className="bars">
-            {ins.budgetTotal > 0 && <div aria-hidden="true" style={{ position: "absolute", left: 0, right: 0, bottom: `${(budgetLine / max) * 100}%`, borderTop: "2px dashed #FF7A59" }} />}
+            {ins.budgetTotal > 0 && <div className="absolute right-0" aria-hidden="true" style={{ left: 0, bottom: `${(budgetLine / max) * 100}%`, borderTop: "2px dashed #FF7A59" }} />}
             {bars.map((b) => (
-              <div key={b.name} style={{ flex: "1 1 0", height: "100%", display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
+              <div className="flex-[1_1_0] h-[100%] flex flex-col justify-end" key={b.name}>
                 <span className="bar-label">{t("an.thousand", { n: num((b.a + b.f) / 1000, 1) })}</span>
-                {b.f > 0 && <div style={{ height: `${(b.f / max) * 100}%`, background: "#D9CFFF", borderRadius: b.a > 0 ? "8px 8px 0 0" : 8 }} />}
-                {b.a > 0 && <div style={{ height: `${(b.a / max) * 100}%`, background: "#6D4AFF", borderRadius: b.f > 0 ? 0 : "8px 8px 0 0" }} />}
+                {b.f > 0 && <div className="bg-[#D9CFFF]" style={{ height: `${(b.f / max) * 100}%`, borderRadius: b.a > 0 ? "8px 8px 0 0" : 8 }} />}
+                {b.a > 0 && <div className="bg-[#6D4AFF]" style={{ height: `${(b.a / max) * 100}%`, borderRadius: b.f > 0 ? 0 : "8px 8px 0 0" }} />}
               </div>
             ))}
           </div>
-          <div style={{ display: "flex", gap: 18, padding: "0 6px" }} className="small muted">
-            {bars.map((b) => <span key={b.name} style={{ flex: "1 1 0", textAlign: "center" }}>{b.name}</span>)}
+          <div className="small muted flex gap-[18px] p-[0_6px]">
+            {bars.map((b) => <span className="flex-[1_1_0] text-center" key={b.name}>{b.name}</span>)}
           </div>
           <span className="small muted">{t(methodKey)}</span>
         </section>
 
         <section className="card dark grow-1" aria-labelledby="fi-h">
-          <div className="stack" style={{ gap: 4 }}>
-            <h2 id="fi-h" className="h2" style={{ fontSize: 16 }}>{t("an.why")}</h2>
+          <div className="stack gap-[4px]">
+            <h2 id="fi-h" className="h2 text-[16px]">{t("an.why")}</h2>
             <span className="small muted">{t("an.whyNote")}</span>
           </div>
           {importances.map((f) => (
-            <div key={f.feature} className="stack" style={{ gap: 6 }}>
-              <div className="between" style={{ fontSize: 14 }}><span>{t(`feat.${f.feature}` as Key)}</span><b style={{ color: "var(--lime)" }}>{pct(f.value)}</b></div>
-              <div className="track" style={{ height: 8, background: "#34343C" }}><span style={{ width: `${(f.value / importances[0].value) * 100}%`, background: "var(--lime)" }} /></div>
+            <div key={f.feature} className="stack gap-[6px]">
+              <div className="between text-[14px]"><span>{t(`feat.${f.feature}` as Key)}</span><b className="text-lime">{pct(f.value)}</b></div>
+              <div className="track h-[8px] bg-[#34343C]"><span className="bg-lime" style={{ width: `${(f.value / importances[0].value) * 100}%` }} /></div>
             </div>
           ))}
           <span className="small muted">{t("an.error", { p: `${num(errorPct.gradient_boosting, 1)}%`, base: `${num(errorPct.pace, 1)}%` })}</span>
         </section>
       </div>
 
-      <div className="grid" style={{ ["--min" as string]: "290px" }}>
+      <div className="grid [--min:290px]">
         <section className="card" aria-labelledby="hm-h">
           <h2 id="hm-h" className="h3">{t("an.calendar")}</h2>
-          <div className="calendar small muted" style={{ textAlign: "center", fontSize: 11 }}>
+          <div className="calendar small muted text-center text-[11px]">
             {weekdaysShort().map((d) => <span key={d}>{d}</span>)}
           </div>
           <div className="calendar" role="img" aria-label={t("an.calendarAria", { days: topDays.join(", ") || "—" })}>
@@ -153,39 +153,39 @@ export default function Analytics() {
               return <div key={d} style={{ background: c.bg, color: c.fg }} title={d <= ins.day ? money(daily[d]) : t("an.ahead")}>{d}</div>;
             })}
           </div>
-          <div style={{ display: "flex", alignItems: "center", gap: 6 }} className="small muted">{t("an.less")}
-            {["var(--track)", "#E3DBFF", "#B9A6FF", "#6D4AFF"].map((c) => <span key={c} aria-hidden="true" style={{ width: 14, height: 14, borderRadius: 4, background: c }} />)}{t("an.more")}
+          <div className="small muted flex items-center gap-[6px]">{t("an.less")}
+            {["var(--track)", "#E3DBFF", "#B9A6FF", "#6D4AFF"].map((c) => <span className="w-[14px] h-[14px] rounded-[4px]" key={c} aria-hidden="true" style={{ background: c }} />)}{t("an.more")}
           </div>
         </section>
 
         <section className="card" aria-labelledby="cmp-h">
           <h2 id="cmp-h" className="h3">{t("an.compare")}</h2>
-          <span className="small muted" style={{ marginTop: -8 }}>{t("an.sameDay", { day: ins.day })}</span>
+          <span className="small muted mt-[-8px]">{t("an.sameDay", { day: ins.day })}</span>
           {!compare.length && <p className="muted small">{t("an.compareEmpty")}</p>}
           {compare.map((c) => (
-            <div key={c.id} style={{ display: "flex", alignItems: "center", gap: 12, minHeight: 44 }}>
+            <div className="flex items-center gap-[12px] min-h-[44px]" key={c.id}>
               <CategoryTile id={c.id} size={38} />
-              <div className="stack" style={{ flex: 1, gap: 0 }}><span style={{ fontWeight: 600, fontSize: 14 }}>{catName(c.id)}</span><span className="small muted">{money(c.spent)}</span></div>
+              <div className="stack flex-1 gap-0"><span className="font-semibold text-[14px]">{catName(c.id)}</span><span className="small muted">{money(c.spent)}</span></div>
               {c.delta === null ? <span className="chip violet">{t("an.new")}</span> :
-                <span className={`chip ${c.delta > 0.02 ? "coral" : "lime"}`} style={{ fontSize: 13 }}>{Math.round(c.delta * 100) === 0 ? "" : c.delta > 0 ? "+" : "−"}{Math.abs(Math.round(c.delta * 100))}%</span>}
+                <span className={`chip ${c.delta > 0.02 ? "coral" : "lime"} text-[13px]`}>{Math.round(c.delta * 100) === 0 ? "" : c.delta > 0 ? "+" : "−"}{Math.abs(Math.round(c.delta * 100))}%</span>}
             </div>
           ))}
         </section>
 
         <section className="card violet" aria-labelledby="rep-h">
-          <span aria-hidden="true" style={{ position: "absolute", right: -50, bottom: -50, width: 170, height: 170, borderRadius: "50%", background: "#8466FF" }} />
-          <div className="stack" style={{ gap: 4, position: "relative" }}>
-            <span className="small" style={{ fontWeight: 700, color: "#ECE7FF" }}>{t("an.report")}</span>
+          <span className="absolute -right-[50px] -bottom-[50px] w-[170px] h-[170px] rounded-[50%] bg-[#8466FF]" aria-hidden="true" />
+          <div className="stack gap-[4px] relative">
+            <span className="small font-bold text-[#ECE7FF]">{t("an.report")}</span>
             <h2 id="rep-h" className="h2">{t("an.inNumbers", { month: monthName(prev) })}</h2>
           </div>
           {ins.prevSpentTotal > 0 ? <>
-            <div className="stack" style={{ gap: 8, position: "relative" }}>
+            <div className="stack gap-[8px] relative">
               <ReportLine value={money(ins.prevSpentTotal)} text={!ins.budgetTotal || ins.prevSpentTotal <= ins.budgetTotal ? t("an.prevOk") : t("an.prevOver", { sum: money(ins.prevSpentTotal - ins.budgetTotal) })} />
               {growth && growth.growth > 0.05 && <ReportLine value={`+${Math.round(growth.growth * 100)}%`} text={t("an.growth", { cat: catName(growth.id) })} />}
               {subsTotal > 0 && <ReportLine value={money(subsTotal)} text={t("an.subs", { count: tn("payment", ins.subscriptions.length) })} />}
             </div>
-            <Link href="/budget" className="btn lime" style={{ position: "relative", alignSelf: "flex-start" }}>{t("an.whatToDo")}</Link>
-          </> : <p style={{ position: "relative", color: "#ECE7FF" }}>{t("an.noPrev")}</p>}
+            <Link href="/budget" className="btn lime relative self-start">{t("an.whatToDo")}</Link>
+          </> : <p className="relative text-[#ECE7FF]">{t("an.noPrev")}</p>}
         </section>
       </div>
 
@@ -193,7 +193,7 @@ export default function Analytics() {
         <section className="card" aria-labelledby="an-h">
           <h2 id="an-h" className="h3">{t("an.anomalies", { month: monthLower(today) })}</h2>
           {ins.anomalies.map((a) => (
-            <div key={a.tx.id} className="tx-row" style={{ flexWrap: "nowrap" }}>
+            <div key={a.tx.id} className="tx-row flex-nowrap">
               <CategoryTile id={a.tx.category} />
               <div className="tx-main"><span className="tx-name">{a.tx.description}</span>
                 <span className="small muted">{t("an.anomalyLine", { date: dayMonth(parseDate(a.tx.date)), x: num(Math.round(a.timesUsual)), z: num(a.z, 1) })}</span></div>
@@ -208,8 +208,8 @@ export default function Analytics() {
 
 function ReportLine({ value, text }: { value: string; text: string }) {
   return (
-    <div style={{ display: "flex", gap: 10, padding: "10px 12px", borderRadius: 14, background: "#5A3AE6", fontSize: 14, lineHeight: 1.4 }}>
-      <b style={{ color: "var(--lime)", whiteSpace: "nowrap" }}>{value}</b><span>{text}</span>
+    <div className="flex gap-[10px] p-[10px_12px] rounded-[14px] bg-[#5A3AE6] text-[14px] leading-[1.4]">
+      <b className="text-lime whitespace-nowrap">{value}</b><span>{text}</span>
     </div>
   );
 }

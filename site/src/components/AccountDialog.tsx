@@ -47,20 +47,20 @@ export function AccountDialog({ open, onClose }: { open: boolean; onClose: () =>
         <label className="field">{t("acc.name")}
           <input className="input" required maxLength={60} value={name} onChange={(e) => setName(e.target.value)} placeholder={t("acc.namePh")} autoFocus />
         </label>
-        <div className="row" style={{ gap: 12 }}>
-          <label className="field" style={{ flex: "1 1 120px" }}>{t("acc.currency")}
+        <div className="row gap-[12px]">
+          <label className="field flex-[1_1_120px]">{t("acc.currency")}
             <select className="select" value={currency} onChange={(e) => setCurrency(e.target.value as Currency)}>
               <option value="RUB">RUB ₽</option><option value="KZT">KZT ₸</option><option value="USD">USD $</option>
             </select>
           </label>
-          <label className="field" style={{ flex: "2 1 160px" }}>{t("acc.balance")}
+          <label className="field flex-[2_1_160px]">{t("acc.balance")}
             <input className="input" inputMode="decimal" value={balance} onChange={(e) => setBalance(e.target.value)} placeholder="0" />
           </label>
         </div>
         <label className="field">{t("acc.mask")} ({t("common.optional")})
           <input className="input" inputMode="numeric" maxLength={4} pattern="\d{4}" value={mask} onChange={(e) => setMask(e.target.value.replace(/\D/g, ""))} placeholder="4521" />
         </label>
-        <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
+        <div className="flex gap-[10px] justify-end">
           <button type="button" className="btn soft" onClick={onClose}>{t("common.cancel")}</button>
           <button type="submit" className="btn violet">{t("acc.create")}</button>
         </div>

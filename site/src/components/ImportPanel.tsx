@@ -113,10 +113,10 @@ export function ImportPanel({ onClose, onDone }: { onClose: () => void; onDone: 
   return (
     <section className="card" aria-labelledby="imp-h">
       <div className="between">
-        <div style={{ display: "flex", alignItems: "center", gap: 12 }}>
-          <div aria-hidden="true" className="tile" style={{ width: 44, height: 44, borderRadius: 14, background: "var(--violet-soft)", color: "var(--violet-ink)" }}><Icon name="upload" size={22} /></div>
-          <div className="stack" style={{ gap: 0 }}>
-            <h2 id="imp-h" className="h3" style={{ fontSize: 18 }}>{t("imp.title")}</h2>
+        <div className="flex items-center gap-[12px]">
+          <div aria-hidden="true" className="tile w-[44px] h-[44px] rounded-[14px] bg-violet-soft text-violet-ink"><Icon name="upload" size={22} /></div>
+          <div className="stack gap-0">
+            <h2 id="imp-h" className="h3 text-[18px]">{t("imp.title")}</h2>
             <span className="small muted">{fileName ? `${fileName} · ${tn("row", body.length)}` : t("imp.anyBank")}</span>
           </div>
         </div>
@@ -129,32 +129,32 @@ export function ImportPanel({ onClose, onDone }: { onClose: () => void; onDone: 
 
       {step === 1 && (
         <div className="stack">
-          <div className="row" style={{ gap: 12 }}>
-            <label className="field" style={{ flex: "1 1 200px" }}>{t("imp.bank")}
+          <div className="row gap-[12px]">
+            <label className="field flex-[1_1_200px]">{t("imp.bank")}
               <input className="input" value={bank} onChange={(e) => setBank(e.target.value)} placeholder={t("imp.bankPh")} list="banks" />
               <datalist id="banks">{state.importTemplates.map((x) => <option key={x.name} value={x.name} />)}</datalist>
             </label>
-            <label className="field" style={{ flex: "1 1 200px" }}>{t("imp.toAccount")}
+            <label className="field flex-[1_1_200px]">{t("imp.toAccount")}
               <select className="select" value={accountId} onChange={(e) => setAccountId(e.target.value)}>
                 {state.accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
               </select>
             </label>
           </div>
-          <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+          <div className="flex flex-wrap gap-[10px]">
             <input ref={fileRef} type="file" accept=".csv,text/csv" hidden onChange={onFile} />
             <button type="button" className="btn violet" disabled={!state.accounts.length} onClick={() => fileRef.current?.click()}><Icon name="upload" size={18} />{t("imp.choose")}</button>
             <button type="button" className="btn soft" onClick={downloadTemplate}>{t("imp.template")}</button>
             <button type="button" className="btn soft" onClick={onClose}>{t("common.cancel")}</button>
           </div>
-          {!state.accounts.length && <p className="chip coral" role="alert" style={{ alignSelf: "flex-start", whiteSpace: "normal" }}>{t("tx.noAccounts")}</p>}
-          {error && <p className="chip coral" role="alert" style={{ alignSelf: "flex-start", fontSize: 13, whiteSpace: "normal" }}>{error}</p>}
+          {!state.accounts.length && <p className="chip coral self-start whitespace-normal" role="alert">{t("tx.noAccounts")}</p>}
+          {error && <p className="chip coral self-start text-[13px] whitespace-normal" role="alert">{error}</p>}
         </div>
       )}
 
       {step === 2 && (
         <>
           <div className="table-wrap">
-            <table style={{ minWidth: 640 }}>
+            <table className="min-w-[640px]">
               <thead>
                 <tr>{header.map((h, i) => {
                   const role = ROLES.find((r) => map[r] === i);
@@ -193,7 +193,7 @@ export function ImportPanel({ onClose, onDone }: { onClose: () => void; onDone: 
           )}
           <div className="between">
             <span className="small muted">{bank.trim() ? t("imp.remember", { bank: bank.trim() }) : t("imp.rememberHint")}</span>
-            <div style={{ display: "flex", gap: 10 }}>
+            <div className="flex gap-[10px]">
               <button type="button" className="btn soft" onClick={() => { setRows([]); setFileName(""); setRemote(null); }}>{t("common.back")}</button>
               <button type="button" className="btn violet" disabled={!parsed.length || aiBusy} onClick={commit}>
                 {t("imp.commit", { count: tn("operation", parsed.length) })}

@@ -80,16 +80,16 @@ export function AddTransactionDialog({ open, initialType = "expense", onClose }:
           <h2 id="add-h" className="h2">{t("tx.new")}</h2>
           <button type="button" className="btn soft icon-btn" aria-label={t("common.close")} onClick={onClose}><Icon name="close" /></button>
         </div>
-        {!state.accounts.length && <p className="chip coral" role="alert" style={{ whiteSpace: "normal" }}>{t("tx.noAccounts")}</p>}
-        <div className="segmented" role="group" aria-label={t("tx.type")} style={{ alignSelf: "flex-start" }}>
+        {!state.accounts.length && <p className="chip coral whitespace-normal" role="alert">{t("tx.noAccounts")}</p>}
+        <div className="segmented self-start" role="group" aria-label={t("tx.type")}>
           <button type="button" aria-pressed={type === "expense"} onClick={() => setType("expense")}>{t("tx.expense")}</button>
           <button type="button" aria-pressed={type === "income"} onClick={() => setType("income")}>{t("tx.income")}</button>
         </div>
-        <div className="row" style={{ gap: 12 }}>
-          <label className="field" style={{ flex: "2 1 160px" }}>{t("tx.amount")}
+        <div className="row gap-[12px]">
+          <label className="field flex-[2_1_160px]">{t("tx.amount")}
             <input className="input" inputMode="decimal" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0" autoFocus />
           </label>
-          <label className="field" style={{ flex: "1 1 120px" }}>{t("tx.date")}
+          <label className="field flex-[1_1_120px]">{t("tx.date")}
             <input className="input" type="date" required value={date} max={isoDate(today)} onChange={(e) => setDate(e.target.value)} />
           </label>
         </div>
@@ -97,14 +97,14 @@ export function AddTransactionDialog({ open, initialType = "expense", onClose }:
           <input className="input" required maxLength={200} value={description} onChange={(e) => setDescription(e.target.value)}
             placeholder={type === "expense" ? t("tx.descExpensePh") : t("tx.descIncomePh")} />
         </label>
-        <div className="row" style={{ gap: 12 }}>
-          <label className="field" style={{ flex: "1 1 160px" }}>{t("tx.account")}
+        <div className="row gap-[12px]">
+          <label className="field flex-[1_1_160px]">{t("tx.account")}
             <select className="select" value={accountId} onChange={(e) => setAccountId(e.target.value)}>
               {state.accounts.map((a) => <option key={a.id} value={a.id}>{a.name} ({a.currency})</option>)}
             </select>
           </label>
           {type === "expense" && (
-            <label className="field" style={{ flex: "1 1 160px" }}>{t("tx.category")}
+            <label className="field flex-[1_1_160px]">{t("tx.category")}
               <select className="select" value={finalCategory} onChange={(e) => { setCategory(e.target.value as CategoryId); setTouched(true); }}>
                 {EXPENSE_CATEGORIES.map((c) => <option key={c} value={c}>{catName(c)}</option>)}
               </select>
@@ -116,7 +116,7 @@ export function AddTransactionDialog({ open, initialType = "expense", onClose }:
             ? t("tx.aiRemembered", { cat: catName(suggested.category) })
             : t("tx.aiSuggests", { cat: catName(suggested.category), p: pct(suggested.confidence) })}</p>
         )}
-        <div style={{ display: "flex", gap: 10, justifyContent: "flex-end" }}>
+        <div className="flex gap-[10px] justify-end">
           <button type="button" className="btn soft" onClick={onClose}>{t("common.cancel")}</button>
           <button type="submit" className="btn violet" disabled={!state.accounts.length}>{t("common.add")}</button>
         </div>

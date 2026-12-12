@@ -81,7 +81,7 @@ export default function Operations() {
           <span className="muted">{monthLabel} · {tn("operation", list.length)}
             {ins.reviewCount ? ` · ${tn("awaiting", ins.reviewCount)}` : ""}</span>
         </div>
-        <div style={{ display: "flex", flexWrap: "wrap", gap: 10 }}>
+        <div className="flex flex-wrap gap-[10px]">
           <div className="segmented" role="group" aria-label={t("ops.kindAria")}>
             {(["all", "expense", "income"] as Kind[]).map((k) => (
               <button key={k} type="button" aria-pressed={kind === k} onClick={() => setKind(k)}>{t(`ops.kind.${k}`)}</button>
@@ -94,16 +94,16 @@ export default function Operations() {
 
       {showImport && <ImportPanel onClose={() => setShowImport(false)} onDone={(n) => { setShowImport(false); setMonth(""); setToast(t("ops.imported", { count: tn("operation", n) })); }} />}
 
-      <div className="row" style={{ alignItems: "flex-start" }}>
-        <section className="card grow-2" aria-labelledby="list-h" style={{ gap: 8 }}>
+      <div className="row items-start">
+        <section className="card grow-2 gap-[8px]" aria-labelledby="list-h">
           <div className="between">
-            <h2 id="list-h" className="h3" style={{ fontSize: 18 }}>{t("ops.list")}</h2>
-            <div className="search" style={{ background: "var(--bg)", width: 240 }}>
+            <h2 id="list-h" className="h3 text-[18px]">{t("ops.list")}</h2>
+            <div className="search bg-bg w-[240px]">
               <Icon name="search" size={18} />
               <input type="search" aria-label={t("dash.search")} placeholder={t("ops.searchPh")} value={q} onChange={(e) => setQ(e.target.value)} />
             </div>
           </div>
-          {!groups.length && <p className="muted" style={{ padding: "20px 0" }}>{state.transactions.length ? t("ops.nothing") : t("dash.noTx")}</p>}
+          {!groups.length && <p className="muted p-[20px_0]">{state.transactions.length ? t("ops.nothing") : t("dash.noTx")}</p>}
           {groups.slice(0, 40).map((g) => {
             const total = g.items.reduce((a, tx) => a + (tx.type === "income" ? 1 : -1) * toRub(tx.amount, tx.currency), 0);
             return (
@@ -115,14 +115,14 @@ export default function Operations() {
                     <div className="tx-main">
                       <span className="tx-name">{tx.description}</span>
                       {tx.needsReview && editing !== tx.id ? (
-                        <div style={{ display: "flex", flexWrap: "wrap", alignItems: "center", gap: 6 }}>
+                        <div className="flex flex-wrap items-center gap-[6px]">
                           <span className="chip violet">{t("ops.aiChip", { cat: catName(tx.category) })}{tx.confidence ? ` · ${pct(tx.confidence)}` : ""}</span>
                           <button type="button" className="btn xs ok-btn" onClick={() => dispatch({ type: "confirmTx", id: tx.id })}>{t("ops.right")}</button>
                           <button type="button" className="btn xs soft" onClick={() => setEditing(tx.id)}>{t("ops.other")}</button>
                         </div>
                       ) : editing === tx.id ? (
-                        <label className="field" style={{ fontSize: 12 }}>{t("ops.pickCat")}
-                          <select className="select" autoFocus defaultValue={tx.category} style={{ minHeight: 36, maxWidth: 260 }}
+                        <label className="field text-[12px]">{t("ops.pickCat")}
+                          <select className="select min-h-[36px] max-w-[260px]" autoFocus defaultValue={tx.category} 
                             onChange={(e) => { dispatch({ type: "recategorize", id: tx.id, category: e.target.value as CategoryId }); setEditing(null); setToast(t("ops.thanks")); }}
                             onBlur={() => setEditing(null)}>
                             {(tx.type === "income" ? ["income" as CategoryId] : EXPENSE_CATEGORIES).map((c) => <option key={c} value={c}>{catName(c)}</option>)}
@@ -146,14 +146,14 @@ export default function Operations() {
           {groups.length > 40 && <p className="small muted">{t("ops.more")}</p>}
         </section>
 
-        <div className="grow-1 stack" style={{ gap: 18 }}>
+        <div className="grow-1 stack gap-[18px]">
           <section className="card dark" aria-labelledby="learn-h">
-            <h2 id="learn-h" className="h2" style={{ fontSize: 16 }}>{t("ops.learnTitle")}</h2>
-            <p className="muted" style={{ lineHeight: 1.5 }}>{t("ops.learnText")}</p>
+            <h2 id="learn-h" className="h2 text-[16px]">{t("ops.learnTitle")}</h2>
+            <p className="muted leading-[1.5]">{t("ops.learnText")}</p>
             {accuracy !== null && (
-              <div className="stack" style={{ gap: 6 }}>
-                <div className="between small"><span className="muted">{t("ops.accuracy")}</span><b style={{ color: "var(--lime)" }}>{pct(accuracy)}</b></div>
-                <div className="track" style={{ background: "#34343C" }}><span style={{ width: `${accuracy * 100}%`, background: "var(--lime)" }} /></div>
+              <div className="stack gap-[6px]">
+                <div className="between small"><span className="muted">{t("ops.accuracy")}</span><b className="text-lime">{pct(accuracy)}</b></div>
+                <div className="track bg-[#34343C]"><span className="bg-lime" style={{ width: `${accuracy * 100}%` }} /></div>
               </div>
             )}
             <span className="small muted">{tn("correction", state.corrections.length)} · {aiStatus === "on" ? t("ai.on") : t("ai.off")}</span>

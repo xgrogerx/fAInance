@@ -14,7 +14,7 @@ export function AdviceCard({ a }: { a: Advice }) {
     <article className={`advice tone-${a.tone}`}>
       <div className="advice-head">
         <div className="advice-icon" aria-hidden="true"><Icon name={a.risk ? "alert" : ICON[a.tone]} size={22} /></div>
-        <div style={{ display: "flex", flexDirection: "column" }}>
+        <div className="flex flex-col">
           <span className="advice-kind">{a.kind}</span>
           <h3 className="h3">{a.title}</h3>
         </div>
