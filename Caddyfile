@@ -1,0 +1,10 @@
+# SITE_ADDRESS из .env: «:80» (по IP, без HTTPS) или домен, например fainance.kz (HTTPS включится сам)
+{$SITE_ADDRESS}
+
+encode gzip
+handle /api/* {
+	reverse_proxy backend:4000
+}
+handle {
+	reverse_proxy site:3000
+}

@@ -1,0 +1,64 @@
+# fAInance целиком: база, ИИ, backend, сайт и Caddy (HTTPS).
+# Запуск на сервере:  cp .env.example .env  →  поправить .env  →  docker compose up -d --build
+services:
+  db:
+    image: postgres:16
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: fainance
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}
+      POSTGRES_DB: fainance
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U fainance"]
+      interval: 5s
+      retries: 10
+
+  ai:
+    build: ./ai
+    restart: unless-stopped
+
+  backend:
+    build: ./backend
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql://fainance:${POSTGRES_PASSWORD}@db:5432/fainance
+      AI_URL: http://ai:8000
+      TRUST_PROXY: "1"
+      COOKIE_SECURE: ${COOKIE_SECURE:-1}
+    depends_on:
+      db:
+        condition: service_healthy
+      ai:
+        condition: service_started
+
+  site:
+    build:
+      context: ./site
+      args:
+        BACKEND_URL: http://backend:4000
+    restart: unless-stopped
+    environment:
+      BACKEND_URL: http://backend:4000
+    depends_on:
+      - backend
+
+  caddy:
+    image: caddy:2
+    restart: unless-stopped
+    ports:
+      - "80:80"
+      - "443:443"
+    environment:
+      SITE_ADDRESS: ${SITE_ADDRESS:-:80}
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+    depends_on:
+      - site
+      - backend
+
+volumes:
+  pgdata:
+  caddy_data:
