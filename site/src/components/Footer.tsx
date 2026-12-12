@@ -28,7 +28,7 @@ export function Footer({ compact = false }: { compact?: boolean }) {
           {t("footer.code")}
         </a>
         {!compact && (
-          <a href="#top" className="inline-flex min-h-[40px] items-center rounded-xl px-3 text-muted underline-offset-4 hover:text-text hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet">
+          <a href="#top" className="inline-flex min-h-[40px] items-center rounded-xl px-3 text-muted no-underline underline-offset-4 hover:text-text hover:underline focus-visible:outline-3 focus-visible:outline-offset-2 focus-visible:outline-violet">
             {t("footer.top")}
           </a>
         )}
