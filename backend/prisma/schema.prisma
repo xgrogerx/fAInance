@@ -1,0 +1,141 @@
+// Схема базы данных fAInance (PostgreSQL)
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum Currency {
+  RUB
+  KZT
+  USD
+}
+
+enum TxType {
+  expense
+  income
+}
+
+/// Пользователь сайта
+model User {
+  id           String   @id
+  email        String   @unique
+  name         String
+  passwordHash String
+  createdAt    DateTime @default(now())
+  /// Советы ИИ, которые пользователь скрыл
+  hiddenAdvice String[] @default([])
+
+  sessions        Session[]
+  accounts        Account[]
+  transactions    Transaction[]
+  budgets         Budget[]
+  goals           Goal[]
+  corrections     Correction[]
+  importTemplates ImportTemplate[]
+}
+
+/// Сессия входа: в cookie хранится токен, в базе только его хэш
+model Session {
+  id        String   @id
+  userId    String
+  expiresAt DateTime
+  createdAt DateTime @default(now())
+  user      User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Счёт: карта, наличные и т. п.
+model Account {
+  id       String   @id
+  userId   String
+  name     String
+  mask     String?
+  currency Currency
+  balance  Decimal  @db.Decimal(14, 2)
+  tone     String   @default("dark")
+  /// Порядок карточек счетов на главной
+  position Int      @default(0)
+  user     User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  transactions Transaction[]
+
+  @@index([userId])
+}
+
+/// Операция: расход или доход
+model Transaction {
+  id          String   @id
+  userId      String
+  accountId   String
+  date        DateTime @db.Date
+  description String
+  amount      Decimal  @db.Decimal(14, 2)
+  currency    Currency
+  type        TxType
+  category    String
+  /// Категорию поставил ИИ, пользователь ещё не подтвердил
+  needsReview Boolean  @default(false)
+  confidence  Float?
+  /// Разовая трата, не учитывается в прогнозе
+  oneOff      Boolean  @default(false)
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+  account     Account  @relation(fields: [accountId], references: [id], onDelete: Cascade)
+
+  @@index([userId, date])
+}
+
+/// Лимит на категорию в месяц, в рублях
+model Budget {
+  userId   String
+  category String
+  limit    Decimal @db.Decimal(14, 2)
+  user     User    @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, category])
+}
+
+/// Цель накоплений
+model Goal {
+  id      String   @id
+  userId  String
+  name    String
+  target  Decimal  @db.Decimal(14, 2)
+  saved   Decimal  @db.Decimal(14, 2)
+  due     DateTime @db.Date
+  monthly Decimal  @db.Decimal(14, 2)
+  user    User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Правка категории пользователем: на них дообучается наивный Байес
+model Correction {
+  id          String   @id @default(cuid())
+  userId      String
+  description String
+  category    String
+  createdAt   DateTime @default(now())
+  user        User     @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@index([userId])
+}
+
+/// Шаблон колонок для выписок одного банка
+model ImportTemplate {
+  userId         String
+  name           String
+  dateCol        Int
+  descriptionCol Int
+  amountCol      Int
+  currencyCol    Int?
+  user           User   @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@id([userId, name])
+}

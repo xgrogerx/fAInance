@@ -1,0 +1,607 @@
+{
+  "info": {
+    "name": "fAInance API",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Сначала выполните «Войти в демо-аккаунт»: Postman сохранит cookie и остальные запросы заработают."
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:4000"
+    },
+    {
+      "key": "txId",
+      "value": ""
+    },
+    {
+      "key": "goalId",
+      "value": ""
+    },
+    {
+      "key": "accountId",
+      "value": ""
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Сервер",
+      "item": [
+        {
+          "name": "Проверка сервера и базы",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/health",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "health"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Вход",
+      "item": [
+        {
+          "name": "Регистрация",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/auth/register",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "register"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Тимур\",\n  \"email\": \"timur{{$timestamp}}@example.com\",\n  \"password\": \"password123\",\n  \"lang\": \"ru\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Кто вошёл",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/auth/me",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "me"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Вход по паролю",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/auth/login",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "login"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"demo@fainance.local\",\n  \"password\": \"demo12345\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Выход",
+          "request": {
+            "method": "POST",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/auth/logout",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "auth",
+                "logout"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Счета и операции",
+      "item": [
+        {
+          "name": "Счета",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/accounts",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "accounts"
+              ]
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "const a = pm.response.json(); if (a.length) pm.collectionVariables.set(\"accountId\", a[0].id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Добавить счёт",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/actions",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"addAccount\",\n  \"account\": {\n    \"id\": \"kaspi1\",\n    \"name\": \"Kaspi Gold\",\n    \"currency\": \"KZT\",\n    \"balance\": 150000,\n    \"tone\": \"lime\",\n    \"mask\": \"4400\"\n  }\n}"
+            }
+          }
+        },
+        {
+          "name": "Операции за ноябрь в кафе",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/transactions?month=2026-11&category=cafe",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "transactions"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-11"
+                },
+                {
+                  "key": "category",
+                  "value": "cafe"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "Добавить операцию",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/transactions",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "transactions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"description\": \"Кофе из Postman\",\n  \"amount\": 350,\n  \"currency\": \"RUB\",\n  \"type\": \"expense\",\n  \"category\": \"cafe\",\n  \"accountId\": \"{{accountId}}\"\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"txId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Сменить категорию",
+          "request": {
+            "method": "PATCH",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/transactions/{{txId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "{{txId}}"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"category\": \"fun\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Удалить операцию",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/transactions/{{txId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "transactions",
+                "{{txId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Бюджеты и цели",
+      "item": [
+        {
+          "name": "Лимиты",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/budgets",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "budgets"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Задать лимит на кафе",
+          "request": {
+            "method": "PUT",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/budgets/cafe",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "budgets",
+                "cafe"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"limit\": 9000\n}"
+            }
+          }
+        },
+        {
+          "name": "Цели",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/goals",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "goals"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Новая цель",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/goals",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "goals"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Отпуск\",\n  \"target\": 150000,\n  \"due\": \"2027-07-01\",\n  \"monthly\": 15000\n}"
+            }
+          },
+          "event": [
+            {
+              "listen": "test",
+              "script": {
+                "type": "text/javascript",
+                "exec": [
+                  "pm.collectionVariables.set(\"goalId\", pm.response.json().id);"
+                ]
+              }
+            }
+          ]
+        },
+        {
+          "name": "Пополнить цель",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/goals/{{goalId}}/top-up",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "goals",
+                "{{goalId}}",
+                "top-up"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"amount\": 5000\n}"
+            }
+          }
+        },
+        {
+          "name": "Удалить цель",
+          "request": {
+            "method": "DELETE",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/goals/{{goalId}}",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "goals",
+                "{{goalId}}"
+              ]
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Для сайта",
+      "item": [
+        {
+          "name": "Всё состояние",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/state",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "state"
+              ]
+            }
+          }
+        },
+        {
+          "name": "Действие (как шлёт сайт)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/actions",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "actions"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"type\": \"setLimit\",\n  \"category\": \"cafe\",\n  \"value\": 8000\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "6. ИИ (через backend)",
+      "item": [
+        {
+          "name": "ИИ: качество моделей",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/ai/info",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "info"
+              ]
+            }
+          }
+        },
+        {
+          "name": "ИИ: категории",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base}}/api/ai/categorize",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "categorize"
+              ]
+            },
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"texts\": [\n    \"STARBUCKS ALMATY\",\n    \"АПТЕКА 36,6\",\n    \"YANDEX GO\",\n    \"ВКУСВИЛЛ\"\n  ]\n}"
+            }
+          }
+        },
+        {
+          "name": "ИИ: прогноз, риски, необычные траты",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/ai/insights?today=2026-12-03",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "insights"
+              ],
+              "query": [
+                {
+                  "key": "today",
+                  "value": "2026-12-03"
+                }
+              ]
+            }
+          }
+        },
+        {
+          "name": "ИИ: точность категорий за месяц",
+          "request": {
+            "method": "GET",
+            "header": [],
+            "url": {
+              "raw": "{{base}}/api/ai/accuracy?month=2026-11",
+              "host": [
+                "{{base}}"
+              ],
+              "path": [
+                "api",
+                "ai",
+                "accuracy"
+              ],
+              "query": [
+                {
+                  "key": "month",
+                  "value": "2026-11"
+                }
+              ]
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
