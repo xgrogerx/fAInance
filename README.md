@@ -2,7 +2,7 @@
 
 A personal finance web application with built-in AI. It keeps track of accounts, expenses, income, budgets and savings goals, sorts transactions into categories automatically, forecasts spending to the end of the month and gives short practical advice. The interface works in Russian, English and Kazakh, in a light and a dark theme.
 
-- **Live demo (frontend on Vercel):** https://f-a-inance.vercel.app
+- **Live demo (frontend on Vercel):** https://fainance-xgrogerx.vercel.app
 - **Source code:** https://github.com/xgrogerx/fAInance
 
 ![Home page](site/screenshots/home.png)
@@ -66,4 +66,4 @@ The `site/` folder is deployed to Vercel with **Root Directory = `site`**. When 
 
 ## Author
 
-xgrogerx (TokoSieko), North Kazakhstan University, International Campus, 2026.
+Drachyov Ilya (GitHub: xgrogerx), North Kazakhstan University, International Campus, 2026.
